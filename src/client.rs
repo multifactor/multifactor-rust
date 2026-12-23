@@ -132,11 +132,21 @@ impl ApiError {
                 };
             }
         }
+        // One IP address that calls too often is refused before the API, which
+        // can then add no code.
+        let (code, docs_url) = if status == 429 {
+            (
+                "rate_limited".to_string(),
+                format!("{ERRORS_PAGE}#rate_limited"),
+            )
+        } else {
+            (format!("http_{status}"), ERRORS_PAGE.to_string())
+        };
         ApiError {
             status,
-            code: format!("http_{status}"),
+            code,
             message: format!("The API answered {status} without an error of its own."),
-            docs_url: ERRORS_PAGE.to_string(),
+            docs_url,
             limit: None,
             used: None,
             allowed: None,

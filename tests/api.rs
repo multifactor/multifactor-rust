@@ -243,6 +243,26 @@ async fn a_key_our_api_never_made_is_unauthorized() {
 }
 
 #[tokio::test]
+async fn a_call_that_cloudflare_refuses_for_its_ip_address_is_rate_limited_too() {
+    let Some((_, key)) = stack() else { return };
+    let Some(limited) = need(&["MULTIFACTOR_TEST_LIMITED_URL"]) else {
+        return;
+    };
+    match client(&limited[0], &key)
+        .services
+        .list(&Default::default())
+        .await
+    {
+        Err(Error::Api(error)) => {
+            assert_eq!((error.status, error.code.as_str()), (429, "rate_limited"));
+            assert_eq!(error.docs_url, format!("{ERRORS_PAGE}#rate_limited"));
+            assert_eq!(error.retry_after, Some(std::time::Duration::from_secs(60)));
+        }
+        other => panic!("got {other:?}"),
+    }
+}
+
+#[tokio::test]
 async fn a_portal_is_made_with_its_halves_by_the_sdk_alone() {
     let Some((url, key)) = stack() else { return };
     let sdk = client(&url, &key);

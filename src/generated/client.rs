@@ -4,7 +4,7 @@ use super::resources::{AccountsResource, EventsResource, PortalsResource, Servic
 use crate::client::ApiClient;
 
 /// The one version of all eight SDKs (sdks/VERSION).
-pub const VERSION: &str = "1.0.1";
+pub const VERSION: &str = "1.0.2";
 
 /// Every call of the API, by resource. `Multifactor` adds what the SDK does by itself.
 #[derive(Debug, Clone)]

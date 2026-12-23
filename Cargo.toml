@@ -1,6 +1,6 @@
 [package]
 name = "multifactor"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Multifactor's SDK for Rust. Install it with: cargo add multifactor"
 license = "MIT"
